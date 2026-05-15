@@ -1,20 +1,18 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import React from 'react';
+import {NavigationContainer} from '@react-navigation/native';
+import {createStackNavigator} from '@react-navigation/stack';
+import HabitsListScreen from './src/screens/HabitsListScreen';
+import AddHabitScreen from './src/screens/AddHabitScreen';
+
+const Stack = createStackNavigator();
 
 export default function App() {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <NavigationContainer>
+      <Stack.Navigator screenOptions={{headerStyle:{backgroundColor:'#4CAF50'}, headerTintColor:'#fff'}}>
+        <Stack.Screen name="List" component={HabitsListScreen} options={{title:'📅 Трекер привычек'}} />
+        <Stack.Screen name="Add" component={AddHabitScreen} options={{title:'➕ Добавить'}} />
+      </Stack.Navigator>
+    </NavigationContainer>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
